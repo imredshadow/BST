@@ -1,43 +1,150 @@
 class BST {
+    
+    Node root;
 
     public BST()
     {
-         root = null;
+        root = null;
     }
 
-   
+    private void insert(int key){
+        root = insertHelper(key, root);
+    }
 
-    void insert(int key){
-        if (key < root){
-            if (root.left == null){
-                root.left = key;
+    Node insertHelper(int key, Node node){
+        if (node == null){
+             return new Node(key);
+         }
+        if (key < node.key){
+            if (node.left == null){
+                node.left = new Node(key);
             } else {
-                insert(root.left);
+                insertHelper(key, node.left);
+            }
+        } else if (key > node.key){
+            if (node.right == null){
+                node.right = new Node(key);
+            } else {
+                insertHelper(key, node.right);
             }
         }
+
+        return node;
     }
 
-    int insertHelper(int key, Node node){
-        
-    }
+     boolean search(int key){
+        Node current = root;
 
-    // boolean search(int key){
+        // while (){
+        //     if (current.key == key){
+        //         return true;
+        //     } else if (current.key > key){
+        //         current = current.left;
+        //     } else {
+        //         current = current.right;
+        //     }
+        return false;
+     }
 
-    // }
-
-    int remove(int key){
-        //empty
-        if (root == null){
-            return;
-        }
-        //root
-        if (root == key){
+    // int remove(int key){
+    //     //empty
+    //     if (root == null){
+    //         return;
+    //     }
+    //     //root
+    //     if (root == key){
             
-        }
-    }
+    //     }
+    // }
 
     // public String toString(){
         
     // }
+
+    public boolean isBSTOrNot() {
+        return isBSTOrNot(this.root, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    private boolean isBSTOrNot(Node root, int minValue, int maxValue) {
+        // check for root is not null or not
+        if (root == null) {
+            return true;
+        }
+        // check for current node value with left node value and right node value and recursively check for left sub tree and right sub tree
+        if(root.key >= minValue && root.key <= maxValue && isBSTOrNot(root.left, minValue, root.key) && isBSTOrNot(root.right, root.key, maxValue)){
+            return true;
+        }
+        return false;
+    }
+
+ 
+
+   // please use the following pieces of code to display your tree in a more easy to follow style (Note* you'll need to place the Trunk class in it's own file)
+    public static void showTrunks(Trunk p)
+    {
+        if (p == null) {
+            return;
+        }
+ 
+        showTrunks(p.prev);
+        System.out.print(p.str);
+    }
+ 
+    public void printTree(){
+        printTree(root, null, false);
+    }
+
+    private void printTree(Node root, Trunk prev, boolean isLeft)
+    {
+        if (root == null) {
+            return;
+        }
+ 
+        String prev_str = "    ";
+        Trunk trunk = new Trunk(prev, prev_str);
+ 
+        printTree(root.right, trunk, true);
+ 
+        if (prev == null) {
+            trunk.str = "———";
+        }
+        else if (isLeft) {
+            trunk.str = ".———";
+            prev_str = "   |";
+        }
+        else {
+            trunk.str = "`———";
+            prev.str = prev_str;
+        }
+ 
+        showTrunks(trunk);
+        System.out.println(" " + root.key);
+ 
+        if (prev != null) {
+            prev.str = prev_str;
+        }
+        trunk.str = "   |";
+ 
+        printTree(root.left, trunk, false);
+    }
+
+
+    public static void main(String [] args){
+
+        BST test = new BST();
+        test.insert(20);
+        test.insert(10);
+        test.insert(5);
+        test.insert(0);
+        test.insert(40);
+        test.insert(35);
+        test.insert(14);
+        test.insert(8);
+        test.insert(99);
+        test.insert(26);
+        test.insert(132);
+
+        test.printTree();
+    }
 
 }
