@@ -33,17 +33,19 @@ class BST {
     }
 
      boolean search(int key){
-        Node current = root;
+        return searchHelper(key, root);
+     }
 
-        // while (){
-        //     if (current.key == key){
-        //         return true;
-        //     } else if (current.key > key){
-        //         current = current.left;
-        //     } else {
-        //         current = current.right;
-        //     }
-        return false;
+     Boolean searchHelper(int key, Node node){
+        if(node == null){
+            return false;
+        } else if (node.key == key){
+            return true;
+        } else if (node.key > key){
+            return searchHelper(key, node.left);
+        } else {
+            return searchHelper(key, node.right);
+        }
      }
 
     // int remove(int key){
@@ -145,6 +147,9 @@ class BST {
         test.insert(132);
 
         test.printTree();
+
+        System.out.println(test.search(8));
+        System.out.println(test.search(6));
     }
 
 }
