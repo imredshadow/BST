@@ -48,6 +48,19 @@ class BST {
         }
      }
 
+
+     Node findParent(int key, Node current) {
+        if (current == null){
+            return null;
+        } else if ((current.left != null && current.left.key == key) || (current.right != null && current.right.key == key)){
+            return current;
+        } else } if (key < current.key){
+            return findParent(key, current.left);
+        } else {
+            return findParent(key, current.right);
+        }
+     }
+     
     // int remove(int key){
     //     //empty
     //     if (root == null){
