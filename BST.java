@@ -1,28 +1,27 @@
 class BST {
-    
+
     Node root;
 
-    public BST()
-    {
+    public BST() {
         root = null;
     }
 
-    private void insert(int key){
+    private void insert(int key) {
         root = insertHelper(key, root);
     }
 
-    Node insertHelper(int key, Node node){
-        if (node == null){
-             return new Node(key);
-         }
-        if (key < node.key){
-            if (node.left == null){
+    Node insertHelper(int key, Node node) {
+        if (node == null) {
+            return new Node(key);
+        }
+        if (key < node.key) {
+            if (node.left == null) {
                 node.left = new Node(key);
             } else {
                 insertHelper(key, node.left);
             }
-        } else if (key > node.key){
-            if (node.right == null){
+        } else if (key > node.key) {
+            if (node.right == null) {
                 node.right = new Node(key);
             } else {
                 insertHelper(key, node.right);
@@ -32,48 +31,69 @@ class BST {
         return node;
     }
 
-     boolean search(int key){
+    boolean search(int key) {
         return searchHelper(key, root);
-     }
+    }
 
-     Boolean searchHelper(int key, Node node){
-        if(node == null){
+    Boolean searchHelper(int key, Node node) {
+        if (node == null) {
             return false;
-        } else if (node.key == key){
+        } else if (node.key == key) {
             return true;
-        } else if (node.key > key){
+        } else if (node.key > key) {
             return searchHelper(key, node.left);
         } else {
             return searchHelper(key, node.right);
         }
-     }
+    }
 
-
-     Node findParent(int key, Node current) {
-        if (current == null){
+    Node findParent(int key, Node current) {
+        if (current == null) {
             return null;
-        } else if ((current.left != null && current.left.key == key) || (current.right != null && current.right.key == key)){
+        } else if ((current.left != null && current.left.key == key)
+                || (current.right != null && current.right.key == key)) {
             return current;
-        } else } if (key < current.key){
+        } else if (key < current.key) {
             return findParent(key, current.left);
         } else {
             return findParent(key, current.right);
         }
-     }
-     
-    // int remove(int key){
-    //     //empty
-    //     if (root == null){
-    //         return;
-    //     }
-    //     //root
-    //     if (root == key){
-            
-    //     }
-    // }
+    }
+
+    int remove(int key) {
+        if (!search(key)){
+            return -1;
+        }
+
+        Node parent = findParent(key, root);
+        Node current = root;
+
+        if (parent != null){
+            if (parent.left != null && parent.left.key == key){
+                current = parent.left;
+            } else {
+                current = parent.right;
+            }
+        }
+
+        if (current.left == null && current.right == null){
+            if (parent == null){
+                root = null;
+            } else if (parent.left == current) {
+                parent.left = null;
+            } else {
+                parent.right = null;
+            }
+        }
+    }
 
     // public String toString(){
-        
+
+    // }
+
+    // string toStringHelper(Node node, int depth, ArrayList<ArrayList<Integer>>
+    // ret){
+
     // }
 
     public boolean isBSTOrNot() {
@@ -85,66 +105,62 @@ class BST {
         if (root == null) {
             return true;
         }
-        // check for current node value with left node value and right node value and recursively check for left sub tree and right sub tree
-        if(root.key >= minValue && root.key <= maxValue && isBSTOrNot(root.left, minValue, root.key) && isBSTOrNot(root.right, root.key, maxValue)){
+        // check for current node value with left node value and right node value and
+        // recursively check for left sub tree and right sub tree
+        if (root.key >= minValue && root.key <= maxValue && isBSTOrNot(root.left, minValue, root.key)
+                && isBSTOrNot(root.right, root.key, maxValue)) {
             return true;
         }
         return false;
     }
 
- 
-
-   // please use the following pieces of code to display your tree in a more easy to follow style (Note* you'll need to place the Trunk class in it's own file)
-    public static void showTrunks(Trunk p)
-    {
+    // please use the following pieces of code to display your tree in a more easy
+    // to follow style (Note* you'll need to place the Trunk class in it's own file)
+    public static void showTrunks(Trunk p) {
         if (p == null) {
             return;
         }
- 
+
         showTrunks(p.prev);
         System.out.print(p.str);
     }
- 
-    public void printTree(){
+
+    public void printTree() {
         printTree(root, null, false);
     }
 
-    private void printTree(Node root, Trunk prev, boolean isLeft)
-    {
+    private void printTree(Node root, Trunk prev, boolean isLeft) {
         if (root == null) {
             return;
         }
- 
+
         String prev_str = "    ";
         Trunk trunk = new Trunk(prev, prev_str);
- 
+
         printTree(root.right, trunk, true);
- 
+
         if (prev == null) {
             trunk.str = "———";
-        }
-        else if (isLeft) {
+        } else if (isLeft) {
             trunk.str = ".———";
             prev_str = "   |";
-        }
-        else {
+        } else {
             trunk.str = "`———";
             prev.str = prev_str;
         }
- 
+
         showTrunks(trunk);
         System.out.println(" " + root.key);
- 
+
         if (prev != null) {
             prev.str = prev_str;
         }
         trunk.str = "   |";
- 
+
         printTree(root.left, trunk, false);
     }
 
-
-    public static void main(String [] args){
+    public static void main(String[] args) {
 
         BST test = new BST();
         test.insert(20);
