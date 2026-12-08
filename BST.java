@@ -76,6 +76,7 @@ class BST {
             }
         }
 
+        //no child
         if (current.left == null && current.right == null){
             if (parent == null){
                 root = null;
@@ -83,6 +84,23 @@ class BST {
                 parent.left = null;
             } else {
                 parent.right = null;
+            }
+        } //one child
+        else if (current.left == null || current.right == null){
+            Node child;
+
+            if (current.left != null){
+                child = current.left;
+            } else {
+                child = current.right;
+            }
+
+            if (parent == null){
+                root = child;
+            } else if (parent.left == current){
+                parent.left = child;
+            } else {
+                parent.right = child;
             }
         }
     }
