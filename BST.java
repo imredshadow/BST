@@ -167,6 +167,15 @@ class BST {
         toStringHelper(node.right, depth + 1, ret);
     }
 
+    private void rotateLeft(Node subRoot, Node prev){
+        Node newSubRoot = subRoot.right;
+
+        subRoot.right = newSubRoot.left;
+        newSubRoot.left = 
+
+
+    }
+
     public boolean isBSTOrNot() {
         return isBSTOrNot(this.root, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
