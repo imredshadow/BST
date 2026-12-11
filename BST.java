@@ -1,3 +1,7 @@
+//Name: Jian Acol
+//PD: 6
+//Description: Makes a BST using nodes, and has different functions that would keep the tree as a BST.
+
 import java.util.ArrayList;
 
 class BST {
@@ -8,10 +12,14 @@ class BST {
         root = null;
     }
 
+    // Precondition: BST is initialized.
+    // Postcondition: inserts the key into its correct position.
     private void insert(int key) {
         root = insertHelper(key, root);
     }
 
+    // Precondition: node is the current subtree.
+    // Postcondition: inserts the key in the correct position and returns the updated subtree.
     Node insertHelper(int key, Node node) {
         if (node == null) {
             return new Node(key);
@@ -24,10 +32,14 @@ class BST {
         return node;
     }
 
+    // Precondition: BST is initialized.
+    // Postcondition: returns true if the key exists, otherwise returns false.
     boolean search(int key) {
         return searchHelper(key, root);
     }
 
+    // Precondition: node is the current subtree.
+    // Postcondition: returns true if the key is found, otherwise returns false.
     boolean searchHelper(int key, Node node) {
         if (node == null) {
             return false;
@@ -40,6 +52,8 @@ class BST {
         }
     }
 
+    // Precondition: BST is initialized.
+    // Postcondition: returns the parent of the node containing key, or null if the key is the root or does not exist.
     Node findParent(int key, Node current) {
         if (current == null) {
             return null;
@@ -53,6 +67,8 @@ class BST {
         }
     }
 
+    // Precondition: BST is initialized.
+    // Postcondition: removes the key if it exists and returns the removed key. If it does not exist, returns -1
     int remove(int key) {
         if (!search(key)) {
             return -1;
@@ -133,6 +149,8 @@ class BST {
         return node;
     }
 
+    // Precondition: BST is initialized.
+    // Postcondition: returns a String with each tree level on a separate line.
     public String toString() {
         ArrayList<ArrayList<Integer>> levels = new ArrayList<ArrayList<Integer>>();
         toStringHelper(root, 0, levels);
@@ -152,6 +170,8 @@ class BST {
         return result;
     }
 
+    // Precondition: node is the current node and depth is its level.
+    // Postcondition: adds each node's key to the correct level in the ArrayList.
     void toStringHelper(Node node, int depth, ArrayList<ArrayList<Integer>> ret) {
         if (node == null) {
             return;
@@ -167,13 +187,38 @@ class BST {
         toStringHelper(node.right, depth + 1, ret);
     }
 
-    private void rotateLeft(Node subRoot, Node prev){
+    // Precondition: subRoot has a right child and prev is its parent, or null if subRoot is the root.
+    // Postcondition: rotates the subtree left and reconnects it to its parent.
+    private void rotateLeft(Node subRoot, Node prev) {
         Node newSubRoot = subRoot.right;
 
         subRoot.right = newSubRoot.left;
-        newSubRoot.left = 
+        newSubRoot.left = subRoot;
 
+        if (prev == null) {
+            root = newSubRoot;
+        } else if (prev.left == subRoot) {
+            prev.left = newSubRoot;
+        } else {
+            prev.right = newSubRoot;
+        }
+    }
 
+    // Precondition: subRoot has a left child and prev is its parent, or null if subRoot is the root.
+    // Postcondition: rotates the subtree right and reconnects it to its parent.
+    private void rotateRight(Node subRoot, Node prev) {
+        Node newSubRoot = subRoot.left;
+
+        subRoot.left = newSubRoot.right;
+        newSubRoot.right = subRoot;
+
+        if (prev == null) {
+            root = newSubRoot;
+        } else if (prev.left == subRoot) {
+            prev.left = newSubRoot;
+        } else {
+            prev.right = newSubRoot;
+        }
     }
 
     public boolean isBSTOrNot() {
@@ -279,9 +324,45 @@ class BST {
         System.out.println(test.remove(500));
         test.printTree();
         System.out.println(test.isBSTOrNot());
-        
+
         System.out.println("toString:");
         System.out.println(test.toString());
+
+        System.out.println("LEFT ROTATION:");
+
+        BST leftTest = new BST();
+
+        leftTest.insert(30);
+        leftTest.insert(20);
+        leftTest.insert(50);
+        leftTest.insert(40);
+        leftTest.insert(60);
+
+        leftTest.printTree();
+
+        leftTest.rotateLeft(leftTest.root, null);
+
+        System.out.println("After left rotation:");
+        leftTest.printTree();
+        System.out.println(leftTest.isBSTOrNot());
+
+        System.out.println("RIGHT ROTATION:");
+
+        BST rightTest = new BST();
+
+        rightTest.insert(50);
+        rightTest.insert(30);
+        rightTest.insert(60);
+        rightTest.insert(20);
+        rightTest.insert(40);
+
+        rightTest.printTree();
+
+        rightTest.rotateRight(rightTest.root, null);
+
+        System.out.println("After right rotation:");
+        rightTest.printTree();
+        System.out.println(rightTest.isBSTOrNot());
     }
 
 }
