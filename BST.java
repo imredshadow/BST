@@ -221,6 +221,25 @@ class BST {
         }
     }
 
+    private int height(Node node){
+        if (node == null){
+            return 0;
+        }
+
+        int leftheight = height(node.left);
+        int rightheight = height(node.right);
+
+        return Math.max(leftheight, rightheight);
+    }
+
+    private int balance(Node node){
+        if (node == null){
+            return 0;
+        }
+
+        return height(node.left) - height(node.right);
+    }
+
     public boolean isBSTOrNot() {
         return isBSTOrNot(this.root, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
