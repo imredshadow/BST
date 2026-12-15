@@ -221,6 +221,8 @@ class BST {
         }
     }
 
+    // Precondition:
+    // Postcondition: Returns an int that is the longest path of how many nodes there are in the tree including itself
     private int height(Node node){
         if (node == null){
             return 0;
@@ -229,9 +231,11 @@ class BST {
         int leftheight = height(node.left);
         int rightheight = height(node.right);
 
-        return Math.max(leftheight, rightheight);
+        return 1 + Math.max(leftheight, rightheight);
     }
 
+    // Precondition:
+    // Postcondition: Returns the 
     private int balance(Node node){
         if (node == null){
             return 0;
@@ -382,6 +386,29 @@ class BST {
         System.out.println("After right rotation:");
         rightTest.printTree();
         System.out.println(rightTest.isBSTOrNot());
+
+        System.out.println("Height and balance");
+        BST balance = new BST();
+        balance.insert(5);
+        balance.insert(50);
+        balance.insert(25);
+        balance.insert(4);
+        balance.printTree();
+        System.out.println("Height: ");
+        System.out.println(balance.height(balance.root));
+        System.out.println("Balance: ");
+        System.out.println(balance.balance(balance.root));
+
+        BST test2 = new BST();
+        test2.insert(41);
+        test2.insert(67);
+        test2.insert(5);
+        test2.printTree();
+        System.out.println("Height: ");
+        System.out.println(test2.height(test2.root));
+        System.out.println("Balance: ");
+        System.out.println(test2.balance(test2.root));
+
     }
 
 }
