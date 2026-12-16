@@ -221,7 +221,7 @@ class BST {
         }
     }
 
-    // Precondition:
+    // Precondition: node is the current node or null.
     // Postcondition: Returns an int that is the longest path of how many nodes there are in the tree including itself
     private int height(Node node){
         if (node == null){
@@ -234,7 +234,7 @@ class BST {
         return 1 + Math.max(leftheight, rightheight);
     }
 
-    // Precondition:
+    // Precondition: node is the current node or null.
     // Postcondition: Returns the 
     private int balance(Node node){
         if (node == null){
