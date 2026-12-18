@@ -244,6 +244,14 @@ class BST {
         return height(node.left) - height(node.right);
     }
 
+    private void checkBalance(Node node){
+        if (balance(node) == 2){
+            rotateRight(node, findParent(node.key, root));
+        } else if (balance(node) == -2){
+            rotateLeft();
+        }
+    }
+
     public boolean isBSTOrNot() {
         return isBSTOrNot(this.root, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
